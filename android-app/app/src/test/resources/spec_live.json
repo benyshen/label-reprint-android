@@ -1,0 +1,27 @@
+[
+ {
+  "name": "生鲜价签",
+  "spec": "MODE:SPEC\n{\"dpi\":203,\"w\":76.0,\"h\":50.0,\"gap\":2.0}\n{\"t\":\"txt\",\"x\":8.0,\"y\":5.0,\"data\":\"有机苹果 500g\"}\n{\"t\":\"txt\",\"x\":8.0,\"data\":\"12.80元/斤\"}\n{\"t\":\"bc\",\"x\":8.0,\"sym\":\"ean13\",\"hh\":10.0,\"data\":\"6901234567892\"}",
+  "zpl": "^XA\n^PW607\n^LL400\n^CI28\n^FO64,40\n^A@N,24,24,E:SIMSUN.TTF\n^FD有机苹果 500g\n^FS\n^FO64,80\n^A@N,24,24,E:SIMSUN.TTF\n^FD12.80元/斤\n^FS\n^FO64,120\n^A0N,20,20\n^BEN,80\n^FD690123456789\n^FS\n^XZ"
+ },
+ {
+  "name": "物流面单",
+  "spec": "MODE:SPEC\n{\"dpi\":203,\"w\":76.0,\"h\":70.0,\"gap\":2.0}\n{\"t\":\"txt\",\"x\":6.0,\"y\":4.0,\"data\":\"深圳市天马智能科技有限公司\"}\n{\"t\":\"txt\",\"x\":6.0,\"data\":\"上海市浦东新区科苑路88号\"}\n{\"t\":\"txt\",\"x\":6.0,\"data\":\"订单号 SH-0007\"}\n{\"t\":\"bc\",\"x\":6.0,\"sym\":\"code128\",\"hh\":12.0,\"data\":\"SH-0007\"}",
+  "zpl": "^XA\n^PW607\n^LL559\n^CI28\n^FO48,32\n^A@N,24,24,E:SIMSUN.TTF\n^FD深圳市天马智能科技有限公司\n^FS\n^FO48,72\n^A@N,24,24,E:SIMSUN.TTF\n^FD上海市浦东新区科苑路88号\n^FS\n^FO48,112\n^A@N,24,24,E:SIMSUN.TTF\n^FD订单号 SH-0007\n^FS\n^FO48,152\n^A0N,20,20\n^BCN,96\n^FDSH-0007\n^FS\n^XZ"
+ },
+ {
+  "name": "生产批次",
+  "spec": "MODE:SPEC\n{\"dpi\":203,\"w\":76.0,\"h\":60.0,\"gap\":3.0}\n{\"t\":\"txt\",\"x\":10.0,\"y\":5.0,\"data\":\"生产批次 A2026\"}\n{\"t\":\"bc\",\"x\":10.0,\"sym\":\"code128\",\"hh\":14.0,\"data\":\"A2026\"}\n{\"t\":\"rtc\",\"fmt\":\"%m/%d/%y %H:%M\"}",
+  "zpl": "^XA\n^PW607\n^LL480\n^CI28\n^FO80,40\n^A@N,24,24,E:SIMSUN.TTF\n^FD生产批次 A2026\n^FS\n^FO80,88\n^A0N,20,20\n^BCN,112\n^FDA2026\n^FS\n^FO16,244\n^A0N,24\n^FC%\n^FD%m/%d/%y %H:%M\n^FS\n^XZ"
+ },
+ {
+  "name": "资产标签",
+  "spec": "MODE:SPEC\n{\"dpi\":203,\"w\":60.0,\"h\":40.0,\"gap\":2.0}\n{\"t\":\"txt\",\"x\":6.0,\"y\":4.0,\"data\":\"固定资产\"}\n{\"t\":\"txt\",\"x\":6.0,\"data\":\"责任人 张伟\"}\n{\"t\":\"bc\",\"x\":6.0,\"sym\":\"code39\",\"hh\":10.0,\"data\":\"ASSET001\"}",
+  "zpl": "^XA\n^PW480\n^LL320\n^CI28\n^FO48,32\n^A@N,24,24,E:SIMSUN.TTF\n^FD固定资产\n^FS\n^FO48,72\n^A@N,24,24,E:SIMSUN.TTF\n^FD责任人 张伟\n^FS\n^FO48,112\n^A0N,20,20\n^B3N,N,80\n^FDASSET001\n^FS\n^XZ"
+ },
+ {
+  "name": "大字号时段签",
+  "spec": "MODE:SPEC\n{\"dpi\":203,\"w\":76.0,\"h\":60.0,\"gap\":4.0}\n{\"t\":\"txt\",\"x\":10.0,\"y\":6.0,\"h\":8.0,\"data\":\"今日特价\"}\n{\"t\":\"txt\",\"x\":10.0,\"h\":4.0,\"data\":\"净含量 500g\"}\n{\"t\":\"rtc\",\"fmt\":\"%m/%d/%y\"}",
+  "zpl": "^XA\n^PW607\n^LL480\n^CI28\n^FO80,48\n^A@N,64,64,E:SIMSUN.TTF\n^FD今日特价\n^FS\n^FO80,144\n^A@N,32,32,E:SIMSUN.TTF\n^FD净含量 500g\n^FS\n^FO16,208\n^A0N,24\n^FC%\n^FD%m/%d/%y\n^FS\n^XZ"
+ }
+]

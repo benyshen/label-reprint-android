@@ -133,4 +133,9 @@ dependencies {
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.2")
     implementation("com.fasterxml.jackson.core:jackson-core:2.17.2")
     implementation("com.fasterxml.jackson.core:jackson-annotations:2.17.2")
+
+    // spec 编译器（自然语言 -> ZPL）的黄金用例：与 Python 参考实现逐字节比对。
+    // 纯 JVM 测试，不需要真机：./gradlew :app:testDebugUnitTest
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("com.fasterxml.jackson.core:jackson-databind:2.17.2")
 }

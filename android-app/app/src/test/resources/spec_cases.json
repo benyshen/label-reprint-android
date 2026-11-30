@@ -1,0 +1,37 @@
+[
+ {
+  "name": "三行 300dpi 中文+128+时钟",
+  "spec": "MODE:SPEC\n{\"dpi\":300,\"w\":60.0,\"h\":70.0,\"gap\":3.0}\n{\"t\":\"txt\",\"x\":10.0,\"y\":5.0,\"data\":\"测试\"}\n{\"t\":\"bc\",\"x\":10.0,\"sym\":\"128\",\"hh\":10.0,\"data\":\"ABCD 234\"}\n{\"t\":\"rtc\",\"fmt\":\"%H:%M:%S\"}",
+  "zpl": "^XA\n^PW709\n^LL827\n^CI28\n^FO118,59\n^A@N,35,35,E:SIMSUN.TTF\n^FD测试\n^FS\n^FO118,130\n^A0N,30,30\n^BCN,118\n^FDABCD 234\n^FS\n^FO24,313\n^A0N,35\n^FC%\n^FD%H:%M:%S\n^FS\n^XZ"
+ },
+ {
+  "name": "EAN13 13位剥校验位",
+  "spec": "MODE:SPEC\n{\"dpi\":203,\"w\":60.0,\"h\":40.0}\n{\"t\":\"txt\",\"x\":5.0,\"y\":3.0,\"data\":\"APPLE 500g\"}\n{\"t\":\"bc\",\"x\":5.0,\"y\":20.0,\"sym\":\"ean13\",\"hh\":12.0,\"data\":\"6901234567892\"}",
+  "zpl": "^XA\n^PW480\n^LL320\n^FO40,24\n^AAN\n^FDAPPLE 500g\n^FS\n^FO40,160\n^A0N,20,20\n^BEN,96\n^FD690123456789\n^FS\n^XZ"
+ },
+ {
+  "name": "font Arial 兜底",
+  "spec": "MODE:SPEC\n{\"dpi\":200,\"w\":50.0,\"h\":30.0}\n{\"t\":\"txt\",\"x\":2.0,\"y\":2.0,\"font\":\"Arial\",\"h\":3.0,\"data\":\"TEST\"}",
+  "zpl": "^XA\n^PW394\n^LL236\n^FO16,16\n^A0N,24\n^FDTEST\n^FS\n^XZ"
+ },
+ {
+  "name": "中文自动字体",
+  "spec": "MODE:SPEC\n{\"dpi\":203,\"w\":76.0,\"h\":70.0,\"gap\":3.0}\n{\"t\":\"txt\",\"x\":10.0,\"y\":6.0,\"data\":\"有机苹果 500g\"}\n{\"t\":\"bc\",\"x\":10.0,\"sym\":\"code128\",\"hh\":12.0,\"data\":\"AB123456\"}\n{\"t\":\"rtc\",\"fmt\":\"%m/%d/%y %H:%M\"}",
+  "zpl": "^XA\n^PW607\n^LL559\n^CI28\n^FO80,48\n^A@N,24,24,E:SIMSUN.TTF\n^FD有机苹果 500g\n^FS\n^FO80,96\n^A0N,20,20\n^BCN,96\n^FDAB123456\n^FS\n^FO16,236\n^A0N,24\n^FC%\n^FD%m/%d/%y %H:%M\n^FS\n^XZ"
+ },
+ {
+  "name": "方框+圆+反白字段",
+  "spec": "MODE:SPEC\n{\"dpi\":203,\"w\":76.0,\"h\":50.0,\"gap\":2.0}\n{\"t\":\"box\",\"x\":2.0,\"y\":2.0,\"w\":70.0,\"h\":40.0,\"th\":3}\n{\"t\":\"txt\",\"x\":6.0,\"y\":6.0,\"h\":4.0,\"data\":\"SALE\"}\n{\"t\":\"cir\",\"x\":50.0,\"y\":6.0,\"d\":10.0,\"th\":2}",
+  "zpl": "^XA\n^PW607\n^LL400\n^FO16,16\n^GB559,320,3,B,0\n^FS\n^FO48,48\n^A0N,32\n^FDSALE\n^FS\n^FO400,48\n^GC80,2,B\n^FS\n^XZ"
+ },
+ {
+  "name": "600dpi 稠密",
+  "spec": "MODE:SPEC\n{\"dpi\":600,\"w\":40.0,\"h\":20.0}\n{\"t\":\"txt\",\"x\":3.0,\"y\":2.0,\"h\":2.5,\"data\":\"LOT-9\"}\n{\"t\":\"bc\",\"x\":3.0,\"y\":8.0,\"sym\":\"code39\",\"hh\":6.0,\"data\":\"ASSET001\"}",
+  "zpl": "^XA\n^PW945\n^LL472\n^FO71,47\n^A0N,59\n^FDLOT-9\n^FS\n^FO71,189\n^A0N,59,59\n^B3N,N,142\n^FDASSET001\n^FS\n^XZ"
+ },
+ {
+  "name": "200dpi 无坐标自动排版",
+  "spec": "MODE:SPEC\n{\"dpi\":200,\"w\":60.0,\"h\":50.0,\"gap\":4.0}\n{\"t\":\"txt\",\"x\":4.0,\"data\":\"NO POSITION\"}\n{\"t\":\"bc\",\"sym\":\"upca\",\"hh\":10.0,\"data\":\"01234567890\"}\n{\"t\":\"rtc\",\"fmt\":\"%Y-%m-%d\"}",
+  "zpl": "^XA\n^PW472\n^LL394\n^FO31,16\n^AAN\n^FDNO POSITION\n^FS\n^FO16,71\n^A0N,20,20\n^BUN,79\n^FD01234567890\n^FS\n^FO16,201\n^A0N,24\n^FC%\n^FD%Y-%m-%d\n^FS\n^XZ"
+ }
+]
