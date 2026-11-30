@@ -1,14 +1,26 @@
 # 标签复刻机 label-reprint-android
 
-**当前版本：V2.4（2026-11-12）** — 文字 OCR 升级 PP-OCRv6 small，详见 `docs/V2.4-版本记录.md`；
-V2.3 的「要素编辑字号 + 条码缩放 `^BY n,m`」见 `docs/V2.3-版本记录.md`（含 V2.1 四点标定 / V2.2 点按放角点 + Hough 框线补记）；
-**代码已含 V2.5 打印分辨率支持（203/300/600 dpi，点常量改 mm 声明，待出包出文档）**；
-框架与几何基线见 `docs/V2.0-版本记录.md`；逐版改动见 `docs/修改记录.md`
-（含安装包体积/sha256/签名指纹）；细节见 `docs/V1.0~V1.9-版本记录.md`；
-封版回归 `python tools/regress.py`（退出码 0 = 通过；V2.0 改了码制发射，基线需重录）。
+**当前版本：V2.8（2026-11-26）** — 去掉「连上打印机后每 5s 一次状态轮询」，详见 `docs/V2.8-版本记录.md`。
 
-**当前装机包**：`android-app/app/build/outputs/apk/debug/app-debug.apk`（debug，`versionName=2.3`，`versionCode=23`）；
-V1.9 正式签名包仍在 `out/label-reprint-V1.9-release.apk`（433 MiB，模型全部内嵌，无需联网）。
+近期版本（完整清单与安装包指纹见 `docs/修改记录.md`）：
+
+| 版本 | 主题 |
+|---|---|
+| **V2.8** | 状态查询改按需（连接后一次 / 手动刷新 / 打印失败），连上后不再有周期性蓝牙流量；连续失败即停用自动查询 |
+| **V2.7** | 按官方 Link-OS 2.14 文档重做连接/打印/状态：打印路径**不发**状态命令、状态走独立 `BluetoothStatusConnection`、查询用 `PrinterUtil.getCurrentStatus(…, ZPL)` |
+| **V2.6** | 修 ZR668 的 NPE —— Link-OS 的 JSON 状态键在部分固件为 null，SDK 不判空就 `replaceAll` |
+| **V2.5** | 打印分辨率 203/300/600 dpi 支持（所有点常量改 mm 声明，按 dpi 折算） |
+| **V2.4** | 文字 OCR 升级 PP-OCRv6 small（18708 字统一字典） |
+
+框架与几何基线见 `docs/V2.0-版本记录.md`；V2.1~V2.3 见各自记录（四点标定 / Hough 框线 / 字号与 `^BY` 缩放）。
+逐版改动、安装包体积/sha256/签名指纹都在 `docs/修改记录.md`。
+封版回归 `python tools/regress.py`（常量自检 18 项；ZPL 3 处 FAIL 为既有基线，不是回归失败）。
+
+
+**当前正式安装包**：`out/label-reprint-V2.8-release.apk`（`versionName=2.8` / `versionCode=28`，
+469,017,594 B，sha256 `ffdce22a50c37e17a3b9e0f7e223694e24603448cae124abff399eedd3a8beda`，
+模型全部内嵌、无需联网）。`out/*.apk` 不入库，装机包在本地；从 V1.3 起同一把正式密钥签名，
+可 `adb install -r` 覆盖升级。
 ⚠️ **AI Data Capture SDK 必须用 4.0.6**：4.1.0 在 TC201（QCS6690 / Android 15）上初始化直接抛
 `AI Vision SDK is not supported`（Zebra 自家 App 同样崩），4.0.6 不限机型。条码模型 `barcode-decoder-5.0.4` 不变。
 签名密钥 `android-app/release.keystore` + `keystore.properties` 必须与源码一起备份，丢了就无法原地升级；
@@ -101,7 +113,7 @@ $PY tools/demo.py --template 1 --frame full
 
 `--frame`：`label`（照片里有标签，自动找四边形矫正）/ `full`（已裁到标签边）/ `content`（按内容铺满）/ `auto`。
 
-## 进度（V1.3 已封版 / tag `v1.3`）
+## 进度（V1.3 已封版 / tag `v1.3`；当前 V2.8）
 
 - [x] Android 工程：CameraX 拍照/选图 → 引擎 → 可编辑元素列表 → 照片上叠框 → ZPL 预览/复制/导出
 - [x] `BarcodeEngine` 双实现 + `HybridBarcodeEngine`（二维码走 DL、一维码走 zxing）
@@ -119,11 +131,22 @@ $PY tools/demo.py --template 1 --frame full
       `^FT` 锚点含 4 模块 quiet zone，框底会比实印下缘高 20~60 点），并修掉"文字压在条码里反被跳过"的漏判
 - [x] V1.3：**打印机状态卡片** —— 灯色四档（未连接/连接中/已连接/失败）、型号+地址、实时状态
       每 5s 自动刷新（`status()` 与打印共用一把锁，避免读写交错）、设备 chip 高亮选中、刷新/重连按钮
+      —— **该 5s 轮询已在 V2.8 移除**：连上后不再有周期流量，状态改为按需查询（见 `docs/V2.8-版本记录.md`）
 - [x] V1.3：正式密钥签名的完整安装包（模型 153MB 条码 + 16MB OCR 全部内嵌，`keystore.properties` 定签名）
 - [x] V1.4：应用启动图标（`tools/make_launcher_icon.py` 从 `design/icon_source.png` 生成自适应图标）
 - [x] V1.5：图标构图修正（裁剪按 `alpha≥32` 掩膜、主体 84dp、四边留白对称）
 - [x] V1.6：打印机连接独立成页 + 低功耗蓝牙（BLE）；ZSDK jar 换含 `btleComm` 的新版
-- [ ] V1.6 之后：打后自动拍照比对验收、APK 体积（434 MiB → 裁掉 19MB 自检样图 / 评估 SNPE 库）
+- [x] V2.0~V2.3：框线成一等公民（`^GB`）、EAN-13 发 `^BE`、四点标定可点按放角点、框线识别改 Hough
+      （14 张现场照片 11 张精确 4 横 2 竖，≈500ms）、要素编辑支持字号与 `^BY n,m` 缩放
+- [x] V2.4：文字 OCR 升级 PP-OCRv6 small（词典 6625 → 18708 字，EAN-13 人眼可读串不再丢位）
+- [x] V2.5：打印分辨率 203/300/600 dpi（点常量 mm 化，203dpi 输出逐字节不变）
+- [x] V2.6：修 ZR668 状态查询 NPE（SDK 不判空）
+- [x] V2.7：按官方 Link-OS 2.14 文档重做——打印路径不发状态命令、状态通道独立、查询走官方入口
+- [x] V2.8：移除 5s 状态轮询（连上后静默），状态按需查询 + 连续失败停用
+- [x] 新增 `zpl/SpecCompiler.kt`：spec 方言（模型只出毫米 JSON → 设备端确定性生成 ZPL），
+      与 Python 参考实现逐字节比对（`./gradlew :app:testDebugUnitTest`，4 tests / 0 failures）；
+      **尚未接入 UI 与打印路径**
+- [ ] 打后自动拍照比对验收、APK 体积（434 MiB → 裁掉 19MB 自检样图 / 评估 SNPE 库）
 
 ## 条码引擎：实测短板与混合策略
 
